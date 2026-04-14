@@ -29,19 +29,28 @@ app.post('/scan', (req, res) => {
     return res.send({ status: "not_found" });
   }
 
-  // ✅ FIXED duplicate logic
   if (guest.checkinCount >= 1) {
     return res.send({ status: "duplicate", guest });
   }
 
-  // ✅ FIXED check-in update
   guest.checkinCount = (guest.checkinCount || 0) + 1;
   guest.lastCheckin = new Date().toISOString();
 
-  scans.push({
+    scans.push({
     uid,
     time: new Date().toISOString()
   });
 
   res.send({ status: "success", guest });
+});
+
+// Get scans
+app.get('/scans', (req, res) => {
+  res.send(scans);
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("Server running on port " + PORT);
 });
